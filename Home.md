@@ -7,6 +7,7 @@ This page is currently under initial development.
 # Getting Started
 ## Software and System Requirements
 ## Running a Simple Pre-Configured Scenario
+Due to the complexity of both the formatting and the data of the VISION input spreadsheet, it is always recommended that users start from an existing spreadsheet and make changes rather than attempting to recreate the entire input deck from scratch.
 ### Input
 Use of multiple runs, selection of cases 1-5 from the input, specifying input file paths
 ### Output
