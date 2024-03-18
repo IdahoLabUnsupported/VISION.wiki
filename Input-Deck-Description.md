@@ -72,4 +72,4 @@ The Recycle Strategy Matrix defines the priority order in which used nuclear fue
 It is important to note that these matrices are utilized by all of the stored cases and are not included in the import/export macros used to copy data from one input file to another.  These must be manually transferred, taking care to not overwrite matrix values utilized by other saved cases.
 
 # Separations Stream Splits 1..N
-
+Each sheet `Separation Stream Splits 1`, `Separation Stream Splits 2`, etc. is an identically formatted matrix that maps the mass flow as it goes through the separations facility.  Each isotope, group, and coflow of the incoming fuel type (in rows) is partitioned by mass to the output streams (given in columns).  Certain outputs are pre-defined (such as `gaseous waste`, `recovered uranium- high`, and `fuel type 1`), while others are available for generic, user-defined purposes.  It is critical to ensure that each isotope sums to 1.0 across all output streams, as otherwise material will be artificially created or destroyed.
