@@ -4,11 +4,50 @@ The VISION input spreadsheet is able to hold up to five stored simulation cases.
 
 Inputs for VISION are generally in the form of either successive scalar variables (one variable per row), or columnar vectors of annually specified data. Scalar values generally have three descriptive columns to start (category, parameter name, and parameter range/units) followed by five columns of values corresponding to each of the five stored cases.  Annual data will have a first column showing the simulation year followed by five columns, one for each stored case.  Multiple tables of vector data may be arrayed horizontally across the workbook.  Each table will have the parameter name and units listed at the top, and a case name at the header of each column.  Additional guidance may be given through notes or labels overlaid on the page.
 
+# Step1
+`Step1`, naturally, is the starting point for most user interactions with the input deck.  On this page are defined two key scenario parameters (the name and the description).  Additionally, buttons are provided to execute embedded macros for both saving selected scenarios to an input library (*CONFIRM THAT THESE WORK OR DELETE THEM*), for loading them from a library of saved cases, and for navigating quickly to the various other sheets in the input file.
+
+#PickLists
+This sheet is typically hidden, and has no user-facing elements.  It collects various values that are spread across the workbook into lists so that PowerSim is able to read them.
+
 # System Inputs
 ## General Setup
+### Start Simulation Year
+This may be an absolute (i.e. 2021) or relative (i.e. 0) year, but must be an integer.
+### End Simulation Year
+This should be an integer value that is based on the same timescale as the start simulation year.  Note that the span of the simulation does not need to match the span of the annual input values.  If the simulation length exceeds the input values, then the final input values are repeated.
+### Initialization Time
+Because of the time required for new facilities to transit the construction pipeline, initial mass flows are pre-populated assuming steady-state operations.  This value is the minimum number of years before new facilities can come online.  When using pre-determined build schedules, this value may be set to zero.
+### Used Fuel Decay Switch
+This value determines where isotopic decay calculations are enabled, either in wet storage, dry storage, or separated materials storage.  See the attached note for details.
+### Automated Retirement
+This parameter has been deprecated.
+
 ## Uranium Resources
+### Uranium Resource To Use
+Select which value from the three below to use for total uranium availability.  
+### Known U Resources, Estimated Conventional U Resources, Estimated Unconventional U Resources
+These values are mirrored from the [NEA Redbook](https://www.oecd-nea.org/jcms/pl_28569/uranium-resources-production-and-demand-red-book) estimates for uranium availability.  Note that user specified values may also be used if desired.
+### Natural Enrichment
+The U-235 enrichment of natural ore.
+### Initial Depleted Uranium Stock
+The mass of depleted uranium tails to include at the start of the simulation.
+### Tail Enrichment
+The specified U-235 enrichment of tailings from the uranium enrichment process.
+### Use Depleted Uranium before Recovered Uranium
+A TRUE/FALSE option to prioritize use of DU over RU for fuel fabrication.
+
 ## Ordering Options
+### Reactor Order Setting
+This determines the logic used by the model to order new reactors.  See the note for details.
+### Build Backup Reactors
+If true, the model utilizes a used-fuel forecasting algorithm to estimate whether sufficient material will be available to support continuous operation of a requested recycling reactor.  If there is not enough fuel, then an alternative non-recycling reactor will be built instead.  If the option is false and a fuel shortage occurs, then power output will diminish accordingly.
+### Fuel Fab Order Setting, Separations Order Setting
+If set to zero, VISION will not model the construction, operations, and retirement pipeline for the associated facility, and will instead provide the necessary throughput as a service.  If set to 1, it will model this pipeline using parameters in the corresponding facility definition pages.
+
 ## Miscellaneous
+### Yearly Input Starting and Ending Years
+These are advanced options that require considerable changes to the input deck to accomplish.  These changes are not currently documented.
 
 # Energy Demand
 This sheet specifies a single variable, the Annual Demand for Nuclear Energy, that the simulation attempts to meet through construction and operation of the nuclear fleet.  Data is given annually for however many years of input are specified in the `Yearly input ending year` variable in the General Setup Miscellaneous section described above. (TODO: put link here)
