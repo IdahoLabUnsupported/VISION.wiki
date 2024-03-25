@@ -52,14 +52,47 @@ These are advanced options that require considerable changes to the input deck t
 # Energy Demand
 This sheet specifies a single variable, the Annual Demand for Nuclear Energy, that the simulation attempts to meet through construction and operation of the nuclear fleet.  Data is given annually for however many years of input are specified in the `Yearly input ending year` variable in the General Setup Miscellaneous section described above. (TODO: put link here)
 
-# Reactor 1..4
-## Reactor Settings
+# Reactor N
+These pages contain the basic reactor parameters.  Your input deck may have up to 10 Reactor tabs, but generally three or four.  These correspond to the Fuel Fab N tabs that are described later (e.g. Fuel Fab 1 creates fuel for Reactor 1).
 
+## Reactor Settings
+### Licensing Time
+The number of years allocated to the licensing step of reactor construction.  This informs when a construction decision must be made in order to have a reactor start on time to meet changing electric demand.
+
+### Construction Time
+The number of years that are required for the plant to be built.  This informs when the construction must begin to meet changing demand.
+
+### Lifetime
+The number of years that the plant will operate before retirement.
+
+### Reactor Power
+The electric power of the reactor in megawatts
+
+### Thermal Efficiency
+The fraction of thermal power converted to electrical power.  VISION builds reactors to meet electric power demand, so this value converts to thermal power, which helps determine fuel mass flow rates.
+
+### Final GWE for % Growth
+[This value has not been used in a long time. It may not work]
+
+### Spent Fuel to Permanent Disposal
+If this is set to true, then fuel from dry storage is sent to the permanent repository buffer as capacity and flow limitations permit.
+
+### Spent Fuel to Managed Retrievable Storage
+If set to true, then fuel from dry storage is sent to the monitored retrievable storage buffer as capacity adn flow limitations permit.  Fuel may then be moved to the permanent repository buffer as permitted until it becomes full.
+
+### Initial used fuel in wet storage
+The initial mass of used fuel to populate in the wet storage buffer.  Two values: mass in thousand metric tons, and fuel recipe number.
+
+### Initial used fuel in dry storage 
+The initial mass of used fuel to populate in the dry storage buffer.  Two values: mass in thousand metric tons, and fuel recipe number.
 ## Reactor Number by year/percentage by year/percent total
+This input consists of a tall table with annual input values arranged by row and base case selection by column (5 columns).  The value in each cell specifies either the number, fraction-of-constructed, or fraction-of-fleet (depending on the value selected for `Reactor Order Setting` on the `System Inputs` sheet).
 
 ## Fuel Selection
+This input is a set of five tables (one for each base case), each with six columns corresponding to recycling passes 0 through 5, and one row for each year of input specification (typically 200 or 300).  The entries in each cell correspond to the fuel ID numbers in the first row of the `Fuel Recipes` sheet (described below).
 
 ## Legacy Fleet Retirement Rate
+This final table specifies for each input year the number of this type of reactor that will retire in that year.  These are termed `legacy` reactors, the total count of which is given by the sum of the column.
 
 # Separation 1..4
 ## Separations Settings
