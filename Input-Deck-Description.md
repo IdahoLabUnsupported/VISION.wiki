@@ -105,12 +105,49 @@ This final table specifies for each input year the number of this type of reacto
 
 ## Facility Capacity Factor (Annual)
 
-# Fuel Fab 1..4
+# Fuel Fab N
+The fuel fabrication model takes raw and recycled materials and converts it into a form that can be used by the reactor model.  There is a 1:1 correspondence between the product of Fuel Fab `i` and reactor type `i`.
 ## Fuel Fabrication Parameters
+These parameters set out the basic data needed for the fuel fabrication and enrichment modules.
+
+### Fuel Fab Construction Time
+The number of years required to build the fuel fabrication plant.  This should be a multiple of the timestep size (0.25years)
+
+### Fuel Fab Lifetime
+The number of years that the facility operates.
+
+### Fuel Fab License Time
+The number of years for the licensing of the facility.  This should be a multiple of the timestep.
+
+### Enrichment Time
+If isotopically enriched fuel is used, this parameter gives the number of years required for enrichment to occur.  This should be a multiple of the timestep.
+
+### Fuel Fabrication Time
+The number of years required for the feed material to be converted to finished fuel.  This should be a multiple of the timestep.
+
+### Wet Storage Time
+The number of years in which the discharged fuel should be stored in a wet storage facility.  From there it may proceed to dry storage.
+
+### Dry Storage Time
+The number of years that discharged fuel should remain in dry storage.  From there it may proceed to recycling, repository, or retrievable storage.
+
+### Unlimited Fuel Fab Capacity Switch
+When set to true this bypasses the fuel fabrication lifecycle module and simply fabricates fuel to meet demand.
+
+### Facility Size
+The throughput of the fuel fabrication facility (in thousand metric tons per year?)
+
+### Unprocessed used fuel cask mass loading
+Spent fuel cask loading is given here as a ratio of the mass of the loaded cask per mass of the spent fuel heavy metal.
+
+### Unprocessed used fuel cask density
+Spent fuel cask density is given here in metric tons per cubic meter of volume(?)
 
 ## Annual Fabrication Capacity
+If the `Fuel Fab Order Setting` value of 1 is given on the `System Inputs` sheet, then this table will specify the fuel fabrication capacity by input year in units of one-thousand-metric-tons per year.
 
 ## Annual Fabrication Capacity Factor
+As with the above, this specifies the capacity factor for the facility per year of operation.
 
 # Back-end Specifications
 
