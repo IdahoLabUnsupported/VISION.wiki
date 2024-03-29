@@ -11,6 +11,8 @@ Inputs for VISION are generally in the form of either successive scalar variable
 This sheet is typically hidden, and has no user-facing elements.  It collects various values that are spread across the workbook into lists so that PowerSim is able to read them.
 
 # System Inputs
+These sheets provide general simulation parameters.
+
 ## General Setup
 ### Start Simulation Year
 This may be an absolute (i.e. 2021) or relative (i.e. 0) year, but must be an integer.
@@ -94,7 +96,9 @@ This input is a set of five tables (one for each base case), each with six colum
 ## Legacy Fleet Retirement Rate
 This final table specifies for each input year the number of this type of reactor that will retire in that year.  These are termed `legacy` reactors, the total count of which is given by the sum of the column.
 
-# Separation 1..4
+# Separation N
+These sheets provide general settings for each type of separations facility utilized by the scenario.
+
 ## Separations Settings
 ### Separations Construction Time
 The number of years to build a separations facility (should be a multiple of the timestep)
@@ -128,7 +132,11 @@ These 30 input vectors (grouped by the five base cases and the six fuel passes) 
 
 ## Facility Capacity Factor (Annual)
 This input vector gives the facility capacity factor by year for the separations facility.  It should be a value between 0.0 and 1.0 inclusive.
+
+
 # Fuel Fab N
+These sheets provide parameters for the fuel fabrication facilities utilized by the scenario.
+
 The fuel fabrication model takes raw and recycled materials and converts it into a form that can be used by the reactor model.  There is a 1:1 correspondence between the product of Fuel Fab `i` and reactor type `i`.
 ## Fuel Fabrication Parameters
 These parameters set out the basic data needed for the fuel fabrication and enrichment modules.
@@ -173,6 +181,7 @@ If the `Fuel Fab Order Setting` value of 1 is given on the `System Inputs` sheet
 As with the above, this specifies the capacity factor for the facility per year of operation.
 
 # Back-end Specifications
+These sheets provide parameters for certain back-of-the-fuel-cycle modeling capabilities.
 
 ## MRS Flow Capacity
 This sheet contains a single input array that specifies the number of kilo-tons per year of fuel (heavy metal content) that can be transferred from dry storage to monitored retrievable storage.
@@ -206,5 +215,6 @@ The Recycle Strategy Matrix defines the priority order in which used nuclear fue
 
 It is important to note that these matrices are utilized by all of the stored cases and are not included in the import/export macros used to copy data from one input file to another.  These must be manually transferred, taking care to not overwrite matrix values utilized by other saved cases.
 
-# Separations Stream Splits 1..N
-Each sheet `Separation Stream Splits 1`, `Separation Stream Splits 2`, etc. is an identically formatted matrix that maps the mass flow as it goes through the separations facility.  Each isotope, group, and coflow of the incoming fuel type (in rows) is partitioned by mass to the output streams (given in columns).  Certain outputs are pre-defined (such as `gaseous waste`, `recovered uranium- high`, and `fuel type 1`), while others are available for generic, user-defined purposes.  It is critical to ensure that each isotope sums to 1.0 across all output streams, as otherwise material will be artificially created or destroyed.
+# Separations Stream Splits N
+Each sheet `Separation Stream Splits 1`, `Separation Stream Splits 2`, etc. is an identically formatted matrix that maps the mass flow as it goes through the separations facility.  Note that it is not necessary to use values in order (1,2,3...etc.)  They can be any unique integer value and be placed in any order; they just need to correspond appropriately to the separations matrix selections in the `Separations N` sheets.  
+Each isotope, group, and coflow of the incoming fuel type (in rows) is partitioned by mass to the output streams (given in columns).  Certain outputs are pre-defined (such as `gaseous waste`, `recovered uranium- high`, and `fuel type 1`), while others are available for generic, user-defined purposes.  It is critical to ensure that each isotope sums to 1.0 across all output streams, as otherwise material will be artificially created or destroyed.
