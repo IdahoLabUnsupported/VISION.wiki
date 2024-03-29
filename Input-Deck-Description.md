@@ -96,22 +96,45 @@ This final table specifies for each input year the number of this type of reacto
 
 # Separation 1..4
 ## Separations Settings
+### Separations Construction Time
+The number of years to build a separations facility (should be a multiple of the timestep)
+
+### Separations Lifetime
+The number of years the separations facility operates before shutting down
+
+### Separations Duration
+The number of years between when fuel arrives at the separation facility and leaves as separated material.  This should be a multiple of the timestep.
+
+### Unlimited Separations Capacity
+When set to True, material is separated according to the rate at which it arrives at the facility, with no regard for facility sizing.
+
+### Separations Facility Size
+The annual throughput of a single separations facility.
+
+### Initial Pu239 Stockpile
+An initial mass of Pu239 that can be optionally specified as being present for recycling.  This value is useful for testing and for simulating scenarios where weapons grade material is down-blended and converted to reactor fuel.
+
+### Separations Start Date
+The earliest simulation year where the separations facility can begin to operate.
 
 ## Waste Disposition Settings
+The Separations Matrices in the VISION model have 33 pre-defined output streams to which material may be routed.  At the end of the simulation, these may accounted under various general ledgers based on the input values given in these entries.  The key for these values is given in a note attached to the `Waste Disposition` column header.
 
 ## Separations Capacity
+This input vector gives the total capacity of this separations type for each input year of the simulation.
 
 ## Separations Matrix
+These 30 input vectors (grouped by the five base cases and the six fuel passes) specify the isotopic separation matrix to be utilized for this separations facility for each year of the scenario.  The value `i` corresponds to sheet `Separation Stream Splits i`.
 
 ## Facility Capacity Factor (Annual)
-
+This input vector gives the facility capacity factor by year for the separations facility.  It should be a value between 0.0 and 1.0 inclusive.
 # Fuel Fab N
 The fuel fabrication model takes raw and recycled materials and converts it into a form that can be used by the reactor model.  There is a 1:1 correspondence between the product of Fuel Fab `i` and reactor type `i`.
 ## Fuel Fabrication Parameters
 These parameters set out the basic data needed for the fuel fabrication and enrichment modules.
 
 ### Fuel Fab Construction Time
-The number of years required to build the fuel fabrication plant.  This should be a multiple of the timestep size (0.25years)
+The number of years required to build the fuel fabrication plant.  This should be a multiple of the timestep size (0.25 years)
 
 ### Fuel Fab Lifetime
 The number of years that the facility operates.
@@ -152,10 +175,13 @@ As with the above, this specifies the capacity factor for the facility per year 
 # Back-end Specifications
 
 ## MRS Flow Capacity
+This sheet contains a single input array that specifies the number of kilo-tons per year of fuel (heavy metal content) that can be transferred from dry storage to monitored retrievable storage.
 
 ## Repository Holding Capacity
+This sheet contains a single input array that specifies the number of kilo-tons of fuel that the permanent repository can hold in a given year.
 
 ## Repository Flow Capacity
+This sheet contains a single input array that specifies the number of kilo-tons of fuel per year that can be transferred into the permanent repository from dry and monitored retrievable storage.
 
 # Fuel Recipes
 The fuel recipes sheet contains all of the fuel data for all of the scenarios. This data is shared between the scenarios, and is not copied over by the import/export macros, so care must be taken to copy and paste the columns manually, ensuring that the `Fuel Recipe ID Number` values are unique.
