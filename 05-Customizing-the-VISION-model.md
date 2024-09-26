@@ -1,5 +1,11 @@
+One of the key benefits of using the PowerSim simulation environment for the VISION model is the relative ease with which non-programmers are able to make changes to the model in order to test their own hypotheses or develop their own methods.  That said, the size and complexity of the VISION model pushes the limits of what PowerSim is capable of, and requires a level of sophistication that makes complex or far-reaching changes difficult.  This page presents a few tips for those intrepid enough to make changes under the hood.
+
+# Let PowerSim handle unit conversions
+PowerSim computations are units-aware, so it is best to leave any conversions to the software and avoid hard-coding values or units whenever possible.  
+
 # Housekeeping 
-Best practices to keep the model organized and avoid errors.  Color-coding, naming conventions, internal documentation, variable types, etc.
+Keep individual diagrams as neat and tidy as possible.  Don't be afraid to break complex calculations into simpler pieces, these are easier to understand and to verify.  Follow the coding conventions described in section 01.
+
 ## Parameterized input
 Explain the enumeration types and how they can be leveraged (reactor 1, 2, 3, fuel 1, 2, 3, separations, custom fields)
 
