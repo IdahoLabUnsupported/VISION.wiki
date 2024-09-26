@@ -4,7 +4,7 @@ One of the key benefits of using the PowerSim simulation environment for the VIS
 PowerSim computations are units-aware, so it is best to leave any conversions to the software and avoid hard-coding values or units whenever possible.  
 
 # Housekeeping 
-Keep individual diagrams as neat and tidy as possible.  Don't be afraid to break complex calculations into simpler pieces, these are easier to understand and to verify.  Follow the coding conventions described in section 01.
+Keep individual diagrams as neat and tidy as possible.  Don't be afraid to break complex calculations into simpler pieces, these are easier to understand and to verify.  Follow the coding conventions described in section 02.
 
 ## Parameterized input
 Explain the enumeration types and how they can be leveraged (reactor 1, 2, 3, fuel 1, 2, 3, separations, custom fields)
