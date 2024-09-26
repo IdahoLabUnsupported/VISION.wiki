@@ -16,38 +16,33 @@ Once Powersim has been installed, it is recommended that new users work through 
 ## Downloading VISION
 The VISION model (as updated) consists of at least three files: the input workbook, the model file itself, and the output workbook.  These are available for download from this site.  Once the user has obtained these files, they begin by opening Powersim, and using it to open the VISION.sip model file.  When Powersim does this, it will also open the corresponding input and output workbooks.
 
-[INSERT SCREENSHOT OF OPEN VISION MODEL WITH SPREADSHEETS IN BACKGROUND]
+![image](https://media.github.inl.gov/user/61/files/435b376e-4d66-44c5-985b-0f8943a69901)
 
-Once the model has opened, press the 'reset' button in the Powersim menu to ensure that all variables are initialized to their proper starting values.
+Once the model has opened, press the 'reset' button (circled above) to ensure that all variables are initialized to their proper starting values from the input spreadsheet.
+
+Navigate through the click-thru agreement to the Interface tab to begin using the VISION model.
 
 ## Running a Pre-Configured Scenario
 Due to the complexity of both the formatting and the data of the VISION input spreadsheet, it is recommended that users start from an existing spreadsheet and make changes rather than attempting to recreate the entire input deck from scratch.
 
-The VISION model is configured around sets of five input scenarios (sometimes referred to as 'base cases').  Each input deck has five parallel inputs per sheet where the model user-interface (UI) within Powersim has a drop-down menu for the user to select which scenario they wish to run. 
+The VISION model is configured around sets of five input scenarios (sometimes referred to as 'base cases').  Each input deck sheet has five parallel inputs which correspond to the base cases populated in the dropdown list on the main VISION interface. 
 
-[Insert image of dropdown menu]
+![image](https://media.github.inl.gov/user/61/files/2f8a8268-1919-4a39-9cb3-71aab3c895f2)
+
 
 Once a scenario is selected, the user starts the computation process via the 'play' button on the Powersim menu.  It will advance through the simulation until the designated end time, at which point the results will be written to the first run of the output spreadsheet.  At this point, the user has three options.  If the results are as desired and they have no further calculations to do, they may close the model and use the saved results for further analysis. If the results are not as desired, they may make changes to the input workbook, save those changes, and then reset the model and try again.  Finally, if they have multiple consecutive simulations they wish to compare in a single output file, they may press the 'advance' button on the Powersim menu to move to the next RUNINDEX value and restart the model using a different base case.  At anytime, if the user presses the 'reset' button on the Powersim menu, the RUNINDEX value will be reset to 1 and any saved data may be overwritten.
 
 ### Input
-Describe how input values are shown in the model
+The only input values shown explicitly in the VISION model are the base case names and descriptions along with the starting and ending dates of the simulation.  All user manipulations of the input parameters occur within the input spreadsheet.
 
 ### Output
-How to use the embedded charts and the basic output files.
+A variety of embedded output graphs are provided within the VISION model so that users can track scenario progress and diagnose simple issues.  They may be found on the 'Output Graphs' tab, as shown below.
+![image](https://media.github.inl.gov/user/61/files/7094ebd9-9a84-4d02-9fa3-31f51f9b5cb4)
 
-#### VISION Embedded Graphics
-The VISION model hosts a number of charts and graphs that give the user immediate feedback on the results of the latest simulation.
-...
+For more detailed examination of the simulation results, the user should consult the 'Output Data 1' spreadsheet.  Within this spreadsheet, annual values for all of the key simulation variables are output to a number of individual sheets.  The variables are arranged according to both the RUNINDEX number (the final number in the sheet name) and the category of the variable (e.g. Toxicity, Waste Mass, etc.)  This workbook contains over 40 sheets per RUNINDEX value, and as such provides a comprehensive view into the simulation results.  More details can be found on the sidebar to the right.
 
-#### Output Data 1 Workbook
-The `Output Data 1` workbook is designed to serve as a comprehensive archival record of a simulation.  It contains many sheets of data intended to allow the user to later access any data of interest without needed to reopen or re-run the model itself.  More details are given [here].
+The size and complexity of the 'Output Data 1' workbook renders it unwieldy for most routine analytical work.  For most uses, it is better to generate a separate linked workbook that will draw a relevant selection of values from the main 'Output Data 1' workbook.  'Output Data 2' is one such workbook.  It offers the important capability to store and retain values across multiple VISION runs, where the values within 'Output Data 1' are reset every time the VISION model is reset.
 
-#### Output Data 2 Workbook
-The `Output Data 2` workbook provides an abbreviated, more accessible view of the simulation results.  It pulls its data through links to a targeted copy of the `Output Data 1` workbook, and it includes macros to enable the importation of individual simulation runs from up to five different versions of the `Output Data 1` workbook.  Further details can be found [here]
-
-
-#### FCO Template Workbook
-The `FCO Template` Workbook is an optional third layer of output.  This template pulls data from `Output Data 2` to populate a standardized template used by the DOE Fuel Cycle Options (now Systems Analysis and Integration) Campaign as part of their code-to-code comparison efforts.  This file can be found [here].
 
 ## Customizing an Existing Scenario
 ### Input Files
