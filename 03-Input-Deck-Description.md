@@ -5,10 +5,10 @@ The VISION input spreadsheet is able to hold up to five stored simulation cases.
 Inputs for VISION are generally in the form of either successive scalar variables (one variable per row), or columnar vectors of annually specified data. Scalar values generally have three descriptive columns to start (category, parameter name, and parameter range/units) followed by five columns of values corresponding to each of the five stored cases.  Annual data will have a first column showing the simulation year followed by five columns, one for each stored case.  Multiple tables of vector data may be arrayed horizontally across the workbook.  Each table will have the parameter name and units listed at the top, and a case name at the header of each column.  Additional guidance may be given through notes or labels overlaid on the page.
 
 # Step1
-`Step1`, naturally, is the starting point for most user interactions with the input deck.  On this page are defined two key scenario parameters (the name and the description).  Additionally, buttons are provided to execute embedded macros for both saving selected scenarios to an input library (*CONFIRM THAT THESE WORK OR DELETE THEM*), for loading them from a library of saved cases, and for navigating quickly to the various other sheets in the input file.
+`Step1`, naturally, is the starting point for most user interactions with the input deck.  On this page are defined two key scenario parameters (the name and the description).  Additionally, buttons are provided to execute embedded macros for both saving selected scenarios to an input library, for loading them from a library of saved cases, and for navigating quickly to the various other sheets in the input file.  Note that these macros were developed for an earlier version of VISION, and they do not copy over all of the relevant information from one scenario to another.  There are several inputs (most notably the Fuel Recipes, Recycle Strategy Matrix and Separations Stream Splits sheets) which do not have base case-specific entries but instead are shared across all base cases).  Using these macros further requires updating any contained pointers to ensure consistency with references to the previously mentioned shared sheets.
 
 #PickLists
-This sheet is typically hidden, and has no user-facing elements.  It collects various values that are spread across the workbook into lists so that PowerSim is able to read them.
+This sheet is typically hidden, and has no user-facing elements.  It collects various values that are spread across the workbook into lists so that PowerSim is able to read them to populate dynamic ranges.
 
 # System Inputs
 These sheets provide general simulation parameters.
@@ -52,7 +52,7 @@ If set to zero, VISION will not model the construction, operations, and retireme
 These are advanced options that require considerable changes to the input deck to accomplish.  These changes are not currently documented.
 
 # Energy Demand
-This sheet specifies a single variable, the Annual Demand for Nuclear Energy, that the simulation attempts to meet through construction and operation of the nuclear fleet.  Data is given annually for however many years of input are specified in the `Yearly input ending year` variable in the General Setup Miscellaneous section described above. (TODO: put link here)
+This sheet specifies a single variable, the Annual Demand for Nuclear Energy, that the simulation attempts to meet through construction and operation of the nuclear fleet.  Data is given annually for however many years of input are specified in the `Yearly input ending year` variable in the General Setup Miscellaneous section described above. 
 
 # Reactor N
 These pages contain the basic reactor parameters.  Your input deck may have up to 10 Reactor tabs, but generally three or four.  These correspond to the Fuel Fab N tabs that are described later (e.g. Fuel Fab 1 creates fuel for Reactor 1).
@@ -74,13 +74,13 @@ The electric power of the reactor in megawatts
 The fraction of thermal power converted to electrical power.  VISION builds reactors to meet electric power demand, so this value converts to thermal power, which helps determine fuel mass flow rates.
 
 ### Final GWE for % Growth
-[This value has not been used in a long time. It may not work]
+This deployment strategy has not been utilized in some time, so its functionality is questionable.
 
 ### Spent Fuel to Permanent Disposal
 If this is set to true, then fuel from dry storage is sent to the permanent repository buffer as capacity and flow limitations permit.
 
 ### Spent Fuel to Managed Retrievable Storage
-If set to true, then fuel from dry storage is sent to the monitored retrievable storage buffer as capacity adn flow limitations permit.  Fuel may then be moved to the permanent repository buffer as permitted until it becomes full.
+If set to true, then fuel from dry storage is sent to the monitored retrievable storage buffer as capacity and flow limitations permit.  Fuel may then be moved to the permanent repository buffer as permitted until it becomes full.
 
 ### Initial used fuel in wet storage
 The initial mass of used fuel to populate in the wet storage buffer.  Two values: mass in thousand metric tons, and fuel recipe number.
@@ -208,7 +208,7 @@ Coflows provide a mechanism to track materials of interest that are part of the 
 
 ## Recycle Strategy Option
 
-This sheet enables the user to select which of the recycling strategy matrices (defined on the following sheet) will be used for each year of the simulation to prioritize the selection of used nuclear fuel types to supply each of the operating separations facility types.  The numbers 1 through 15 correspond to the 15 matrices set out on the sheet that follows.
+This sheet enables the user to select which of the recycling strategy matrices (defined on the following sheet) will be used for each year of the simulation to prioritize the selection of used nuclear fuel types to supply each of the operating separations facility types.  The numbers 1 through 15 correspond to the 15 matrices set out on the Recycle Strategy Matrix sheet that follows.
 
 # Recycle Strategy Matrix
 The Recycle Strategy Matrix defines the priority order in which used nuclear fuel from one reactor and pass is allocated to available capacity for given separations facilities.  This sheet has 15 individual matrices arrayed horizontally across the sheet.  Each matrix has columns labeled `S1` to `S10` and one labeled `Disposal`, corresponding to the ten potential separations facility types that the VISION model may accommodate (though in its default configuration this is limited to four types).  Each successive row contains a code value indicating the fuel type to next pursue to for input for the separations facility.  The codes are composed of a two-digit fuel type identifier concatenated with a single digit fuel pass identifier, as indicated in the descriptive tables at the top of the sheet.  
