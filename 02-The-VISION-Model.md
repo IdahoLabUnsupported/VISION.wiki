@@ -2,6 +2,22 @@ The VISION model itself exists on 33 separate diagrams in PowerSim (similar to s
 
 This page will first describe the coding conventions used in the diagrams, and will then give a brief summary of each of the diagrams used in the model.  Finally, a brief description will be given of the other windows available within PowerSim and how they relate to the VISION model.
 
+# Running the Model
+To run the model, it must first be opened in PowerSim.  This can be accomplished by either first opening PowerSim, going to File -> Open, and selected the VISION model file.  More simply, the user may double click the VISION model file.  When VISION opens, the Output Data 1 spreadsheet will open as well.
+
+Once the model is open, the user should update the input spreadsheet selection if they are using a different input file than the default.  This is done by going to the Simulation menu and selecting Simulation Settings.  Go to the Placeholder Values tab and update the INPUT_DECK placeholder value to the desired file.
+
+Assuming the input deck is up to date with what the user wishes to run, the model should then be reset using the Reset Simulation button on the top left of the PowerSim interface.  This will reload any external variables to get them to the latest state.  It will also reset the RUNINDEX counter to 1.  
+Next, look on the Interface diagram within VISION to confirm that the 'Recycle Strategy Row Count' value is not '?', as this indicates a rare bug has arisen.  [ADD BUG FIX INSTRUCTIONS].  Then open the 'Select Base Case' drop down list and select the base case from the input deck that you wish to use.  Finally, confirm that the start and stop times from the input deck match those in the simulation by looking at the Simulation Time Horizon Table on the Interface diagram.  If they are different, press the Set Start Time or Set End Time buttons; this will update the built-in placeholder values and array bounds so that the simulation is ready to run.
+
+To run the simulation, press the Play button at the top left of the PowerSim interface.  The simulation will run to completion, pausing for a while at the end as the data is exported to the output spreadsheet.
+
+Once the simulation is complete, the user may either change the inputs, save the changes, reset the model, and run it again, or may advance the model.  Advancing the model using the Advance button on the top left of the PowerSim input will increment the RUNINDEX value and reset the simulation time to the start time.  A new base case may now be selected and run to completion.
+
+When all of the planned simulations are run (up to 5), the model can be reset to start again.
+
+When all work is completed, be sure to save the Output Data 1 spreadsheet prior to closing PowerSim.  If the results are to be archived or saved for later analysis, it is recommended to copy the output spreadsheet in a different folder for later use.
+
 # Coding Conventions
 Each variable in a diagram presents a detailed view when double-clicked.  The two most valuable tabs in the detail view are the definition and the documentation.
 The definition tab shows the key properties of the variable being calculated, including units, dimension, and type (real, integer, complex, logical).  Code comments may be provided within the definition window by means of double forward slash marks `//`.  Liberal use of comments and indentation generally makes for more readable code.
