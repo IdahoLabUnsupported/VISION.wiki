@@ -3,6 +3,32 @@ The VISION model itself exists on 33 separate diagrams in PowerSim (similar to s
 This page will first describe the coding conventions used in the diagrams, and will then give a brief summary of each of the diagrams used in the model.  Finally, a brief description will be given of the other windows available within PowerSim and how they relate to the VISION model.
 
 # Coding Conventions
+Each variable in a diagram presents a detailed view when double-clicked.  The two most valuable tabs in the detail view are the definition and the documentation.
+The definition tab shows the key properties of the variable being calculated, including units, dimension, and type (real, integer, complex, logical).  Code comments may be provided within the definition window by means of double forward slash marks `//`.  Liberal use of comments and indentation generally makes for more readable code.
+
+The documentation tab contains two fields for providing written explanations of the calculations, and their use is highly encouraged.
+
+## Colors, Symbols, and Organization
+The variables within a diagram are represented by various icons with differing shapes and ornamentations denoting such features as scalar vs non-scalar values, whether they are 'ghost' variables copied over from other areas or diagrams, and whether they are computed at each timestep or at startup only.  For understanding these conventions, please consult the Constructor Diagram Symbols entry within the Powersim help menu.
+
+Because the VISION model is quite complicated, a number of organizational conventions are utilized to make navigation easier. On the left side of most diagrams is an interface block, where all of the externally-defined variables are placed and colored red.  Their values are copied over to corresponding 'catching' variables that are used within the diagram.  These catching variables have the same name appended with the one or two letter code of the diagram name; this supports navigation when using the precedent and dependent windows.  Variables that are used as inputs in other diagrams are colored blue for easy identification.  Particularly complicated diagrams may be broken down into component calculations, each identified by a labeled `frame` (colored background box).  Constant-valued variables are identified using a bright green color.
+
+
+## Units
+One of the more useful features of PowerSim is that the calculations incorporate all necessary unit conversions.  Additionally, custom units can be defined for special cases; these can be seen in Global Units under the View menu.
+
+Of particular note is how the model handles time.  The default timestep for the VISION model is one quarter of a year.  The internal calendar selected for VISION simplifies the year to consist of four quarters, each of which is 90 days, so each year will have 360 days.  Depending on how input assumptions are formulated and how subsequent calculations are performed, this may result in discrepancies when comparing results against those of other models.
+
+## Ranges
+PowerSim enables users to create multidimensional arrays where the extent and enumeration of each dimension is given by a Range.  Ranges in PowerSim are defined in the Ranges view list which is accessed under the view menu.  A range is an enumerable (countable) collection of items defined through either lower and upper bounds, sets of text entries, or subsets of other ranges.  Ranges may be static (given fixed definitions within PowerSim) or dynamic (loaded at startup from Excel inputs); both types are utilized in VISION.
+
+Notable ranges used in the VISION scenario include the following: 
+ - `Master Mat List`, which contains the comprehensive listing of all materials tracked within the VISION model.  Numerous subranges are defined from this list.
+ - `Pass` is an enumeration of the number of times that a fuel quantity has been recycled through a reactor.  After `Pass5`, the fuel is assumed to have reached equilibrium, and further recycling results in more `Pass5` material.
+ - `SIMULATION TIME` is a dynamic numeric range that reads the start starting and ending year from the input spreadsheet.
+ - `Consolidated Recipe Entries` is a dynamic enumeration range that loads the indices used to correlate selected fuel recipes.
+
+In general, it is highly encouraged when modifying the VISION code to utilize ranges and enumerations where possible, as hard-coded numerical ranges often lack context.
 
 # Shared Diagrams
 ## Startup - Disclaimer
@@ -92,3 +118,4 @@ These diagrams all extract and convert mass values from select areas of the fuel
  - (WM7) Gamma Neutron Emission (gamma and neutron emission rates)
 
 # Other Information
+Other areas of the VISION model, notably the connections between the model and the input and output spreadsheets, can be found by opening the Project Explorer within the View menu.  The VISION model itself is located in the VISION Flow Model entry, while the input, output, and static data sets are located in the other folders as labeled.  Manipulation of the input and output connections is considered an advanced technique, and will be discussed elsewhere.
