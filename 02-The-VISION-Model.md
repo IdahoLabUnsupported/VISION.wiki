@@ -2,6 +2,33 @@ The VISION model itself exists on 33 separate diagrams in PowerSim (similar to s
 
 This page will first describe the coding conventions used in the diagrams, and will then give a brief summary of each of the diagrams used in the model.  Finally, a brief description will be given of the other windows available within PowerSim and how they relate to the VISION model.
 
+# VISION Fundamentals
+This section describes how the basic components of the VISION model are arranged at a high level.
+
+## The Fuel Cycle
+pending 
+
+## Facility Lifecycles
+### Reactors
+Specified legacy retirement, defined growth curves vs defined reactor build schedule.
+### Other Facilities
+
+## Isotopics and Fuel Composition
+### Tracked Isotopes and Categories
+See subpage
+### recipes
+### Managing the Winery Problem
+fungibility of Pu/TRU closes the recycling calculations
+
+### decay calculations
+
+## Recycling and fabrication
+### Buffers
+### Separation matrices
+### fuel supply priorities
+
+## Forecasting Fuel Supply and Demand
+
 # Running the Model
 To run the model, it must first be opened in PowerSim.  This can be accomplished by either first opening PowerSim, going to File -> Open, and selected the VISION model file.  More simply, the user may double click the VISION model file.  When VISION opens, the Output Data 1 spreadsheet will open as well.
 
