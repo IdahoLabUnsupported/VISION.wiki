@@ -1,7 +1,7 @@
 # Purpose and Methodology of VISION
-The **V**er**I**fiable Fuel Cycle **SI**mulati**ON** Model is a comprehensive simulation of the nuclear fuel cycle from mining through disposal using a [System Dynamics](https://en.wikipedia.org/wiki/System_dynamics) framework.  VISION takes as input certain scenario parameters (duration, growth rate of power demand, fuel recycling pathways, etc.) from which is computes a set of outputs (long-term radiotoxicity in disposal, actinide recycling rates, etc.) that can be used to evaluate the fitness of the scenario according to the user's metrics.  The model itself does not specify any of the properties associated with a given reactor type (e.g. LWR, SFR).  Instead, all parameters are provided as input from a spreadsheet, and so may be generalized or specified as desired by the user.  
+The **V**er**I**fiable Fuel Cycle **SI**mulati**ON** Model is a comprehensive simulation of the nuclear fuel cycle from mining through disposal using a [System Dynamics](https://en.wikipedia.org/wiki/System_dynamics) framework.  VISION takes as input certain scenario parameters (duration, growth rate of power demand, fuel recycling pathways, etc.) from which is computes a set of outputs (long-term radiotoxicity in disposal, actinide recycling rates, etc.) that can be used to evaluate the fitness of the scenario according to the user's metrics.  The model itself does not specify any of the properties associated with a given reactor type (e.g. LWR, SFR).  Instead, all parameters are provided as input from a spreadsheet, and so may be generalized or specified as desired by the user.  VISION is implemented within the [Powersim Studio](https://powersim.com/powersim-studio/) modeling environment, and so has available a host of pre-configured user interface and control elements along with additional built-in capabilities that the user may leverage for their own analyses.  This page gives a high-level overview of how to obtain and run the VISION model.  Details regarding the design of the underlying models, customization of scenarios, input and output files, and best practices for modifying the model itself are included in sub pages linked in the document tree to the right.
 
-The scenario model incorporates advanced facility deployment logic to support simulations of various upset conditions and contingency plans.  These include:
+The VISION model incorporates advanced facility deployment logic to support simulations of various upset conditions and contingency plans.  These include:
 * Active forecasting of used fuel supplies to support startup of new reactors using recovered materials
 * Adjustments to the rates of deployment to ensure adequate supplies of recycled material to support continuous operations
 * Backfilling of fuel shortages with new enriched product or other contingent fuel sources
@@ -24,7 +24,7 @@ The VISION model runs in the [Powersim Studio](https://powersim.com/powersim-stu
 
 Once Powersim has been installed, it is recommended that new users work through some of the included tutorials in order to familiarized themselves with the general features, user interface, and operations of the software.  
 
-## Downloading VISION
+## Downloading and Opening VISION
 The VISION model (as updated) consists of at least three files: the input workbook, the model file itself, and the output workbook.  These are available for download from this site.  Additional output data processing can be performed by linking additional spreadsheets to the primary output files. Once the user has obtained these files, they begin by opening Powersim, and using it to open the VISION.sip model file.  When Powersim does this, it will also open the corresponding input and output workbooks.
 
 ![image](https://media.github.inl.gov/user/61/files/435b376e-4d66-44c5-985b-0f8943a69901)
@@ -54,32 +54,4 @@ For more detailed examination of the simulation results, the user should consult
 
 The size and complexity of the 'Output Data 1' workbook renders it unwieldy for most routine analytical work.  For most uses, it is better to generate a separate linked workbook that will draw a relevant selection of values from the main 'Output Data 1' workbook.  'Output Data 2' is one such workbook.  It offers the important capability to store and retain values across multiple VISION runs, where the values within 'Output Data 1' are reset every time the VISION model is reset.
 
-
-## Customizing an Existing Scenario
-### Input Files
-More in depth discussion of how inputs are organized and how the sheets relate to each other
-### Fuel Recipes
-Describe how dynamic arrays and recipe pointers are used to define fuel recipes
-### Output Files
-Describe the hierarchy of output files used in the SA&I analyses (Output 1, Output 2, template)
-
-# Advanced Topics
-## Contingent Fuel Supplies and Response to Material Shortfalls
-One issue that can occur in a fully closed fuel cycle is a lack of recycled fuel availability for continuous reactor operations.  This may occur in practice due to unplanned equipment or facility outages or ill-considered changes to operational plans.  In simulations, this more likely occurs through either intentional scenario design (i.e. testing of scenario resilience to disruption) or through unintentional shortfalls in material supply.  In the VISION simulation, these occurrences are handled in one or two ways, depending upon which input settings are in effect.
-
-If a `Pass0` fuel specification is given for the reactor (which is constrained to be an enriched uranium fuel), then that fuel is utilized whenever sufficient recycled material is not available, thus allowing the reactor to continue operating.  If, however, the reactor does not have a `Pass0` fuel specified then a fraction of the reactor fleet proportional to the shortfall is idled.  Fuel in this idled fraction is not advanced through the timestep bins.  Should a reactor be retired while in an idled state, a batch of fuel will be discharged from the reactor model for each timestep of the specified irradiation time according to a user-defined priority order that determines whether higher pass or lower pass fuel is associated with the retiring facility.
-
-## Separate Modeling of Driver and Blanket
-Discuss how construction times are linked, and how tracer isotopes are used to ensure fuel evolution is linked.
-
-## Decay Calculations
-Describe how the decay matrix is formulated and applied.
-
-## Bypassing the Winery Problem
-Describe the chosen approach to estimating the amount of fuel that can be produced from a given recovered material stock given the mismatch in recipe isotopics by matching the overall mass of a selected range of isotopes.  
- 
-## Forecasting Material Supplies to Determine Build Rates
-Explain how we create a reduced-order model of fissile material availability to estimate the number of recycling reactors that can be supported by the evolving recovered material stockpile.  Be sure to cover limitations based on breeding vs burning and based on fissile material mapping options.
-
-
-
+Once you are familiar with how to open and run the model, you can proceed to the pages listed to the right to gain an understanding of how the model is formulated, how the scenarios are defined in the input files, and how the output is reported in the output files.  Finally, best practices for modifying the model itself are included those who wish to explore scenarios beyond the current capabilities.
