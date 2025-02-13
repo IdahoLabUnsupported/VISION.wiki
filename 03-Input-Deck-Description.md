@@ -41,7 +41,7 @@ A TRUE/FALSE option to prioritize use of DU over RU for fuel fabrication.
 
 ## Ordering Options
 ### Reactor Order Setting
-This determines the logic used by the model to order new reactors.  See [[here|wiki/02-The-VISION-Model#reactors]] for details.
+This determines the logic used by the model to order new reactors.  See [here](wiki/02-The-VISION-Model#reactors) for details.
 ### Build Backup Reactors
 If true, the model utilizes a used-fuel forecasting algorithm to estimate whether sufficient material will be available to support continuous operation of a requested recycling reactor.  If there is not enough fuel, then an alternative non-recycling reactor will be built instead.  If the option is false and a fuel shortage occurs, then power output will diminish accordingly.
 ### Fuel Fab Order Setting, Separations Order Setting
