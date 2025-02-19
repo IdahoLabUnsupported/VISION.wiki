@@ -1,12 +1,12 @@
-The VISION model itself exists on 33 separate diagrams in PowerSim (similar to sheets in an Excel Workbook).  Each diagram contains an assortment of icons and arrows representing individual variables and their interconnections.  The shapes and features of these icons give indications as to certain features or attributes, and a coloring scheme is applied to provide further visual indication of the variable's usage within the model.
+The VISION model itself exists on 33 separate diagrams in PowerSim (similar to sheets in an Excel Workbook).  Each diagram contains an assortment of icons and arrows representing individual variables and their interconnections.  The shapes and features of these icons are set by Powersim to give indications as to certain features or attributes, and a coloring scheme is applied by the developer to provide further visual indication of the variable's usage within the model.
 
-This page will first describe the coding conventions used in the diagrams, and will then give a brief summary of each of the diagrams used in the model.  Finally, a brief description will be given of the other windows available within PowerSim and how they relate to the VISION model.
+This page will first describe the coding, coloring, and organizational conventions used in the diagrams, and will then give a brief summary of each of the diagrams used in the model.  Finally, a brief description will be given of the other windows available within PowerSim and how they relate to the VISION model.
 
 # VISION Fundamentals
 This section describes how the basic components of the VISION model are arranged at a high level.
 
 ## The Fuel Cycle
-pending 
+This tab is one of the core aspects of the VISION model.  It tracks the production and utilization of nuclear material from initial extraction through to final disposal.  At several key junctures, the material tracking is transferred to other specialized tabs for more intensive calculation, and most, if not all, of the logic that determines the rates at which fuel material advances through the lifecycle pipeline is computed on other sheets.  The mass of material is tracked here on a mass-basis for each of the tracked isotopes and categories listed (here)[tbd].
 
 ## Facility Lifecycles
 ### Reactors
