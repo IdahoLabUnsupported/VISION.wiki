@@ -48,13 +48,14 @@ If true, the model utilizes a used-fuel forecasting algorithm to estimate whethe
 If set to zero, VISION will not model the construction, operations, and retirement pipeline for the associated facility, and will instead provide the necessary throughput as a service.  If set to 1, it will model this pipeline using parameters in the corresponding facility definition pages.
 
 ## Miscellaneous
-### Yearly Input Starting and Ending Years
-These are advanced options that require considerable changes to the input deck to accomplish.  These changes are not currently documented.
+### Yearly Input Starting Year
+### Yearly Input Ending Year
+These values set the starting and ending values for the dynamic enumeration range used by PowerSim to hold the annually varying input values.  The starting value should not be changed.  The ending value may be changed to any number less than 300 (using the provided 300 year input templates).  This will cause values beyond the end year in the input deck to not be read.  If a value greater than 300 is needed, then all corresponding arrays in the input deck must be updated as well.  Extensions beyond 300 years may also cause issues in the output deck where stacked arrays begin to overlap, causing data loss.
 
 # Energy Demand
-This sheet specifies a single variable, the Annual Demand for Nuclear Energy, that the simulation attempts to meet through construction and operation of the nuclear fleet.  Data is given annually for however many years of input are specified in the `Yearly input ending year` variable in the General Setup Miscellaneous section described above. 
+This sheet specifies a single variable, the Annual Demand for Nuclear Energy, that the simulation attempts to meet through construction and operation of the nuclear fleet.  Data is given annually for the number of years of input that are specified in the `Yearly input ending year` variable in the General Setup Miscellaneous section described above. 
 
-# Reactor N
+# Reactor {1..N}
 These pages contain the basic reactor parameters.  Your input deck may have up to 10 Reactor tabs, but generally three or four.  These correspond to the Fuel Fab N tabs that are described later (e.g. Fuel Fab 1 creates fuel for Reactor 1).
 
 ## Reactor Settings
@@ -215,6 +216,6 @@ The Recycle Strategy Matrix defines the priority order in which used nuclear fue
 
 It is important to note that these matrices are utilized by all of the stored cases and are not included in the import/export macros used to copy data from one input file to another.  These must be manually transferred, taking care to not overwrite matrix values utilized by other saved cases.
 
-# Separations Stream Splits N
-Each sheet `Separation Stream Splits 1`, `Separation Stream Splits 2`, etc. is an identically formatted matrix that maps the mass flow as it goes through the separations facility.  Note that it is not necessary to use values in order (1,2,3...etc.)  They can be any unique integer value and be placed in any order; they just need to correspond appropriately to the separations matrix selections in the `Separations N` sheets.  
+# Separations Stream Splits {i}
+Each sheet `Separation Stream Splits 1`, `Separation Stream Splits 2`, etc. is an identically formatted matrix that maps the mass flow as it goes through the separations facility.  Note that it is not necessary to use values in order (1,2,3...etc.)  They can be any unique integer value and be placed in any order; they just need to correspond appropriately to the separations matrix selections in the `Separations N` sheets.  (The value of i is, in effect, a pointer.) 
 Each isotope, group, and coflow of the incoming fuel type (in rows) is partitioned by mass to the output streams (given in columns).  Certain outputs are pre-defined (such as `gaseous waste`, `recovered uranium- high`, and `fuel type 1`), while others are available for generic, user-defined purposes.  It is critical to ensure that each isotope sums to 1.0 across all output streams, as otherwise material will be artificially created or destroyed.
