@@ -1,4 +1,6 @@
 # Fuel Isotopes and Masses
+The following specific isotopes can be tracked within the VISION model.  It is not necessary to provide values for all of them if they are not needed for your analytical purposes.  
+
 * He4
 * Pb206 (stable)
 * Pb207 (stable)
@@ -83,7 +85,9 @@
 
 
 # Co-flows
-* Fuel matrix zirconsium
+These materials are tracked alongside the fuel materials listed above, and provide an additional capability for tracking non-fuel materials of interest.  Their use is optional.
+
+* Fuel matrix zirconium
 * Fuel matrix oxygen
 * Fuel matrix C or SiC
 * Fuel matrix other1
