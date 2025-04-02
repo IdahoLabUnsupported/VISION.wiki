@@ -1,12 +1,15 @@
 # Shared Diagrams
+
+The shared model diagrams within the VISION model contain graphical representations of the components of the model, their properties, and the linkages between them.  The user-interface within PowerSim is oriented around a visual and interactive approach to developing and maintaining models.  Each icon represents a variable (either a constant, a stock, or a flow), and the lines illustrate the connections where values from one variable are used in the calculation of another.  Double clicking on an icon will open a detail window which will show the specific calculations that are used.  This method is very helpful and appropriate for rapid development of simple models, but is perhaps not well suited for managing models of this complexity.  
+
 ## Startup - Disclaimer
 This is the default landing page when the model is first opened.  Click through the legalese to get to the rest of the model.
 
 ## Diagram Directory
-This diagram has links to the other diagrams within the model.  Likewise, the other diagrams have links back to this page.
+This diagram has links to the other diagrams within the model to facilitate navigation when in the 'Player' view, which simplifies the presentation of the model features for users who are not interested in developing the model.  Likewise, the other diagrams have links back to this page.
 
 ## Interface
-This diagram has controls for selecting which base case is to be run.
+This diagram has controls for selecting which base case is to be run and indicator 'gauges' to show the progress of the current simulation.
 
 ## Initialize
 This diagram contains the interfaces to the input spreadsheets and performs the down-selection to the chosen base case values.
