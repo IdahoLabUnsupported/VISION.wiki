@@ -3,31 +3,41 @@ The VISION model itself exists on 33 separate diagrams in PowerSim (similar to s
 This page will first describe the coding, coloring, and organizational conventions used in the diagrams, and will then give a brief summary of each of the diagrams used in the model.  Finally, a brief description will be given of the other windows available within PowerSim and how they relate to the VISION model.
 
 # VISION Fundamentals
-This section describes how the basic components of the VISION model are arranged at a high level.
+This section describes how the basic components of the VISION model are arranged at a high level.  For greater detail, the interested user is invited to look to the source code in the corresponding area of the VISION model.
 
 ## The Fuel Cycle
-This tab is one of the core aspects of the VISION model.  It tracks the production and utilization of nuclear material from initial extraction through to final disposal.  At several key junctures, the material tracking is transferred to other specialized tabs for more intensive calculation, and most, if not all, of the logic that determines the rates at which fuel material advances through the lifecycle pipeline is computed on other sheets.  The mass of material is tracked here on a mass-basis for each of the tracked isotopes and categories listed (here)[tbd].
+This tab is one of the core aspects of the VISION model.  It tracks the production and utilization of nuclear material from initial extraction through to final disposal.  At several key junctures, the material tracking is transferred to other specialized tabs for more intensive calculation, and most, if not all, of the logic that determines the rates at which fuel material advances through the lifecycle pipeline is computed on other sheets.  The mass of material is tracked here on a mass-basis for each of the tracked isotopes and categories listed [here](02A-%E2%80%90-Tracked-Isotopes-and-Masses)
 
 ## Facility Lifecycles
 ### Reactors
 Specified legacy retirement, defined growth curves vs defined reactor build schedule.
+
 ### Other Facilities
 
 ## Isotopics and Fuel Composition
 ### Tracked Isotopes and Categories
-See subpage
+See [this page](02A-%E2%80%90-Tracked-Isotopes-and-Masses)
 ### recipes
 ### Managing the Winery Problem
 fungibility of Pu/TRU closes the recycling calculations
 
 ### decay calculations
+**tbd** 
 
 ## Recycling and fabrication
+**tbd**
+
 ### Buffers
+**tbd**
+
 ### Separation matrices
+**tbd**
+
 ### fuel supply priorities
+**tbd**
 
 ## Forecasting Fuel Supply and Demand
+**tbd**
 
 # Running the Model
 To run the model, it must first be opened in PowerSim.  This can be accomplished by either first opening PowerSim, going to File -> Open, and selected the VISION model file.  More simply, the user may double click the VISION model file.  When VISION opens, the Output Data 1 spreadsheet will open as well.
