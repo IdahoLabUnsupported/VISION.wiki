@@ -198,6 +198,18 @@ The fuel recipes sheet contains all of the fuel data for all of the scenarios. T
 
 Each column in this table defines a single fuel recipe, and as many columns as necessary (up to the size limits for dynamic arrays imposed by your version of Powersim) may be given.  The values of each row of the recipe are given below.
 ## Fuel Parameters
+### Burn-up
+This value gives the amount of thermal energy extracted from a given mass of initial heavy metal in the fuel.  This value ties the mass flows through the reactor to the (thermal) power level.
+
+### Capacity Factor
+This unitless factor is the annual-averaged fraction of time that the reactor is operating at full power.  (this accounts for periodic maintenance and refueling outages as well as potential load-following operations).
+
+### Fuel Residence Time
+Many reactors operate on multi-year fuel cycles and use multi-region core designs where a given batch of fuel is irradiated for multiple cycles in order to improve the fuel efficiency and utilization.  This fuel residence time (in years) captures this aspect.  It is used to calculate the total mass of fuel that must be resident in a reactor for initial startup, continued operations, and that will be discharged upon retirement.
+
+### Fuel Flow Control
+**[DOUBLE CHECK VALUES]**
+This value determines which subset of transuranic isotopes are considered fungible when used to create fresh fuel from recovered material buffers.  As a simplified example, consider a recovered material buffer with 1 kg of Pu-239, and 3 kg of Pu-240.  **[to be completed]**
 
 ## Mass Fractions
 The compositions of the active fuel material are given as mass fractions that are broken down in 81 separate isotopes of interest and functional groups.  These items include most of the uranium and minor actinide isotopes of interest along with a variety of fission and decay products. At the bottom of the input and output columns is a calculated total column.  This is not used by VISION, but is provided as a convenient quality check of the user.
