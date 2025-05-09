@@ -19,7 +19,16 @@ Specified legacy retirement, defined growth curves vs defined reactor build sche
 See [this page](02A-%E2%80%90-Tracked-Isotopes-and-Masses)
 ### recipes
 ### Managing the Winery Problem
-fungibility of Pu/TRU closes the recycling calculations
+Used nuclear fuel is expected to vary in isotopic composition depending on details of it's usage (irradiation history, core location(s), burnup, cooling time, etc.) and on how it is reprocessed (which elements are retained together vs separately, purity standards, batch sizes, cross-batch mixing, etc.).  This greatly complicates the ability to make multi-decade estimates of material inventory and availability across recurrent recycling passes where the detailed isotopics of the first batch will feed back to alter the isotopics of subsequent batches.  Even if perfect modeling fidelity of the physical effects were possible, the search space of the resulting process optimization model would be mind boggling.  To work back to a tractable approach to meet the present purposes, a series of assumptions and simplifications are made.  While some effort is made to assess the validity of these assumptions, these assumptions represent one area for future methods research and development, probably using a more powerful platform than PowerSim.
+
+
+#### "Flow Control" Values
+1. Conserve Pu-239
+2. Conserve Total TRU (Np-237-Cf-252)
+3. Conserve Total Pu
+4. Conserve All U except U-238
+5. Conserve All Fissile isotopes (U-233, U-235, Pu-239, Pu-241, Am-242m, Cm-243, Cm-245, Cm-247, Cf-249, Cf-251)
+6. Conserve Trans-thorium (Pa-231 through Cf-252, except U-233, U-238)
 
 ### decay calculations
 **tbd** 
