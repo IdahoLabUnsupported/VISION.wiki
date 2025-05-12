@@ -8,19 +8,37 @@ This section describes how the basic components of the VISION model are arranged
 ## The Fuel Cycle
 This tab is one of the core aspects of the VISION model.  It tracks the production and utilization of nuclear material from initial extraction through to final disposal.  At several key junctures, the material tracking is transferred to other specialized tabs for more intensive calculation, and most, if not all, of the logic that determines the rates at which fuel material advances through the lifecycle pipeline is computed on other sheets.  The mass of material is tracked here on a mass-basis for each of the tracked isotopes and categories listed [here](02A-%E2%80%90-Tracked-Isotopes-and-Masses)
 
+The model of the fuel cycle is decomposed into three separate parts, 1) the front-end, 2) in the reactor, and 3) the back end.
+
+The front-end comprises everything from the mining of the source material through the fabrication of completed fuel that is provided to the reactor.
+
+Within the reactor, fuel mass is quantized according to the average amount of fuel delivered to an operating reactor over a single timestep.  These quanta are tracked according to a number of attributes, including the reactor type, the recycling pass, the number of timesteps over which it has been irradiated, and whether it is of an incoming or outgoing fuel recipe.
+
+The back-end of the fuel cycle includes wet storage, dry storage, and retrievable storage.  Fuel sent to recycling or to permanent disposal is transferred to models existing on other tabs.
+
 ## Facility Lifecycles
 ### Reactors
-Specified legacy retirement, defined growth curves vs defined reactor build schedule.
+The lifecycle of the reactor fleet is modeled in the '(R) Reactor Life Cycle' tab.  Within this model, reactor progress through a series of stages, starting with licensing, construction (including sub-stages for when they need to order their first core and first operational reload, and a waiting area for ready reactors awaiting backordered fuel), operations (including sub-stages for milestones that occur when nearing retirement, such as no longer ordering fuel, and requiring procurement of a replacement reactor in order to maintain net power output).  The final step of the lifecycle is retirement (decommissioning and demolition is not explicitly modeled.)
+
+The reactors in operation at the start of the simulation are termed 'legacy reactors,' and their lifecycle is determined by a retirement curve given in user inputs.  That is, the user input specifies how many reactors retire in a given year, and the model back-calculates the total number in each lifecycle stage for the first timestep, and then advances them through the stages accordingly.
+
+The ordering of new reactors for construction occurs on the tab '(ED) Energy Demand Prediction'
 
 ### Other Facilities
+Other facilities, such as enrichment, fuel fabrication, and disposal are modeled at a much higher level, where the facility demand is divided by the user-specified facility size to estimate the total number of facilities required.
 
 ## Isotopics and Fuel Composition
+
 ### Tracked Isotopes and Categories
-See [this page](02A-%E2%80%90-Tracked-Isotopes-and-Masses)
+The list of isotopes and materials that can be tracked by the VISION model is found [here](02A-%E2%80%90-Tracked-Isotopes-and-Masses)
+
 ### recipes
+The VISION model takes as user-provided inputs the precise isotopic composition of both fresh and spent fuel for a given reactor type.  Though fuel is not tracked isotopically while it is in the reactor, the isotopic breakdown of the mass contained therein is estimated via linear interpolation according to burnup accrued. The details of the recipe definition are explained [here](/03-Input-Deck-Description#fuel-recipes)
+
 ### Managing the Winery Problem
 Used nuclear fuel is expected to vary in isotopic composition depending on details of it's usage (irradiation history, core location(s), burnup, cooling time, etc.) and on how it is reprocessed (which elements are retained together vs separately, purity standards, batch sizes, cross-batch mixing, etc.).  This greatly complicates the ability to make multi-decade estimates of material inventory and availability across recurrent recycling passes where the detailed isotopics of the first batch will feed back to alter the isotopics of subsequent batches.  Even if perfect modeling fidelity of the physical effects were possible, the search space of the resulting process optimization model would be mind boggling.  To work back to a tractable approach to meet the present purposes, a series of assumptions and simplifications are made.  While some effort is made to assess the validity of these assumptions, these assumptions represent one area for future methods research and development, probably using a more powerful platform than PowerSim.
 
+In order to gain a tractable estimation of the mass of recycled fuel that can be obtained by the reprocessing of a unit mass of spent fuel, the VISION model assumes that all material is fungible, so long as the mass of a core fraction of so-called 'control isotopes' is maintained.  Thus, the spent fuel is reduced to a total mass of control isotopes according to the spent fuel recipe.  The mass of fresh fuel thus derived, is computed by multiplying the mass of control isotopes by the given fresh fuel recipe.  The set of control isotopes is determined by the user from one of the values listed below:
 
 #### "Flow Control" Values
 1. Conserve Pu-239
@@ -29,6 +47,8 @@ Used nuclear fuel is expected to vary in isotopic composition depending on detai
 4. Conserve All U except U-238
 5. Conserve All Fissile isotopes (U-233, U-235, Pu-239, Pu-241, Am-242m, Cm-243, Cm-245, Cm-247, Cf-249, Cf-251)
 6. Conserve Trans-thorium (Pa-231 through Cf-252, except U-233, U-238)
+
+The discrepancy between fuel isotopes consumed and supplied via this simplification is tracked using the variable 'Cumulative MF Isotopes Not Supplied', which is reported in the output data file.
 
 ### decay calculations
 **tbd** 
