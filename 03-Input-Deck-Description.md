@@ -208,9 +208,16 @@ This unitless factor is the annual-averaged fraction of time that the reactor is
 Many reactors operate on multi-year fuel cycles and use multi-region core designs where a given batch of fuel is irradiated for multiple cycles in order to improve the fuel efficiency and utilization.  This fuel residence time (in years) captures this aspect.  It is used to calculate the total mass of fuel that must be resident in a reactor for initial startup, continued operations, and that will be discharged upon retirement.
 
 ### Fuel Flow Control
-**[DOUBLE CHECK VALUES]**
-This value determines which subset of transuranic isotopes are considered fungible when used to create fresh fuel from recovered material buffers.  As a simplified example, consider a recovered material buffer with 1 kg of Pu-239, and 3 kg of Pu-240.  **[to be completed]**
+This value determines which subset of transuranic isotopes are considered fungible when used to create fresh fuel from recovered material buffers. 
+For further explanation, see [here](/02-The-VISION-Model#managing-the-winery-problem) 
 
+The values below are available for use:
+1. Conserve Pu-239
+2. Conserve Total TRU (Np-237-Cf-252)
+3. Conserve Total Pu
+4. Conserve All U except U-238
+5. Conserve All Fissile isotopes (U-233, U-235, Pu-239, Pu-241, Am-242m, Cm-243, Cm-245, Cm-247, Cf-249, Cf-251)
+6. Conserve Trans-thorium (Pa-231 through Cf-252, except U-233, U-238)
 ## Mass Fractions
 The compositions of the active fuel material are given as mass fractions that are broken down in 81 separate isotopes of interest and functional groups.  These items include most of the uranium and minor actinide isotopes of interest along with a variety of fission and decay products. At the bottom of the input and output columns is a calculated total column.  This is not used by VISION, but is provided as a convenient quality check of the user.
  
