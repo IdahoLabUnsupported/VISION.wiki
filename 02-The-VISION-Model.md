@@ -32,7 +32,7 @@ Other facilities, such as enrichment, fuel fabrication, and disposal are modeled
 ### Tracked Isotopes and Categories
 The list of isotopes and materials that can be tracked by the VISION model is found [here](02A-%E2%80%90-Tracked-Isotopes-and-Masses)
 
-### recipes
+### Recipes
 The VISION model takes as user-provided inputs the precise isotopic composition of both fresh and spent fuel for a given reactor type.  Though fuel is not tracked isotopically while it is in the reactor, the isotopic breakdown of the mass contained therein is estimated via linear interpolation according to burnup accrued. The details of the recipe definition are explained [here](/03-Input-Deck-Description#fuel-recipes)
 
 ### Managing the Winery Problem
@@ -50,8 +50,12 @@ In order to gain a tractable estimation of the mass of recycled fuel that can be
 
 The discrepancy between fuel isotopes consumed and supplied via this simplification is tracked using the variable 'Cumulative MF Isotopes Not Supplied', which is reported in the output data file.
 
-### decay calculations
-**tbd** 
+### Decay Calculations
+In modeling the nuclear fuel cycle, isotopes fall into one of three categories.  Those that have half-lives on the order of the modeling timestep or shorter can be implicitly converted into the next long-lived daughter isotope.  Those that have half-lives that are an order of magnitude longer than the simulation time do not decay appreciably during the simulation, and therefore do not need to be modeled either.  The final set of isotopes, with half-lives falling between the modeling timestep and the simulation time, may need to be modeled explicitly, depending upon their import to the metrics of interest for the simulation.  (that is, if they are all to be simply lumped as fission products, then there is no need for specificity).
+
+Within VISION, decay is computed via repeated application of an externally computed decay transformation matrix.  This matrix computes the mass of daughter isotopes resulting from one year of decay of a unit mass of any incoming isotope.  This matrix is then repeatedly applied to create a static array of decay outcomes for a range of pre-determined decay timeframes (the 'Decay Precalculation' range).  Though this calculation is quite involved (for the capabilities of PowerSim), it is only computed once whenever the user opens the variable, so it otherwise does not impede the performance of the model.
+
+These pre-calculated decay matrices are applied to fuel isotopes at either or both of the wet- and dry-storage buffers as indicated by the 'decay wet storage' and 'decay dry storage' input values.
 
 ## Recycling and fabrication
 **tbd**
