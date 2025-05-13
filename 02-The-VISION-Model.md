@@ -58,16 +58,18 @@ Within VISION, decay is computed via repeated application of an externally compu
 These pre-calculated decay matrices are applied to fuel isotopes at either or both of the wet- and dry-storage buffers as indicated by the 'decay wet storage' and 'decay dry storage' input values.
 
 ## Recycling and fabrication
-**tbd**
+When the user inputs specify that fuel separations capacity exists, that capacity is allocated to first to fuel sitting in the dry storage buffer, and then to fuel sitting in the managed retrievable storage (MRS) buffer (this calculation occurs on the '(Fcp) Separations Capacity' tab.  The isotopic flows of selected fuel are debited from the respective buffers and process through the 'separations efficiency matrix', which determines the routings of each of the isotopes to the desired separated materials buffers.
 
-### Buffers
-**tbd**
+The separated material is then credited to the 'Separated Material Buffer Box Stock' variable on the '(Ff) Separation Fuel Makeup' tab, wherein calculations are made to determine the mass of recycled fuel that can be created from the available buffer stock and the prioritization of fuel requests to which that fuel is allocated.  This is also where the "flow control" approximations are applied and where the resulting mass discrepancies are tracked.
+
 
 ### Separation matrices
-**tbd**
+Fuel separations processes in VISION are modeled using a fixed routing matrix that maps incoming fuel isotopes to outgoing process buffers using mass percentages.  It does not inherently contain any embedded chemical or physical models, and so does not fall under any sort of export control restriction.  Specific values are provided by the user, and may either represent an underlying process flowsheet, or more often a set of simplifying assumptions (e.g. 99.9% recovery of transuranic material).  These separations matrices are provided using a fixed format in the input spreadsheet, and their use is selected on an annual basis by the corresponding values in the 'Separations N' spreadsheet.
 
-### fuel supply priorities
-**tbd**
+### Fuel Supply Priorities
+Recycled fuel, when specified and when available in sufficient quantities, is first provided to operating reactors requiring refueling.  If any recycled fuel remains available, then it is provided to new reactors awaiting their first core.  Fuel remaining afterward is retained for later use.  If supplies are insufficient to fuel new reactors, either a contingent source of new enriched (Pass0) fuel is used, or the reactor is held in a waiting state until such fuel becomes available.  If supplies are insufficient to fuel operating reactors, those reactors that do not receive fuel are considered idle; no electric output is reported, and existing fuel does not advance through the aging chain.  If, coincident with a fuel shortage, a reactor is retired, the reactor experiencing the shortage is preferentially retired and its fuel is discharged to wet storage.  
+
+** discuss priority selection for separation of spent fuel **
 
 ## Forecasting Fuel Supply and Demand
 **tbd**
