@@ -34,7 +34,7 @@ Once the model has opened, press the 'reset' button (circled above) to ensure th
 Navigate through the click-thru agreement to the Interface tab to begin using the VISION model.
 
 ## Running a Pre-Configured Scenario
-Due to the complexity of both the formatting and the data of the VISION input spreadsheet, it is recommended that users start from an existing spreadsheet and make changes rather than attempting to recreate the entire input deck from scratch.
+Due to the complexity of both the formatting and the data of the VISION input spreadsheet, it is recommended that users start from an existing spreadsheet and make changes rather than attempting to recreate the entire input deck from scratch.  The user may select their desired input spreadsheet by navigating to the 'Simulation Settings' option under the 'Simulation' menu; the input spreadsheet file name and path are listed under the 'INPUT_DECK' value in the 'Placeholder Values' tab.  The output data file is defined in a similar way.
 
 The VISION model is configured around sets of five input scenarios (sometimes referred to as 'base cases').  Each input deck sheet has five parallel inputs which correspond to the base cases populated in the dropdown list on the main VISION interface. 
 
