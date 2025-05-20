@@ -2,7 +2,14 @@ Results from VISION scenarios can be viewed in two different ways.  Within a she
 At the conclusion of a scenario, the VISION model outputs scenario results on an annual basis into a large Excel Workbook.  The values from multiple of these workbooks can then be aggregated down through two further linked workbooks in order to more easily compare the results of multiple runs.  There are certain caveats and peculiarities to be aware of when using these spreadsheets.  It is also possible to go into the VISION model and change which variables are exported and how they are aggregated; this is described in the section on customizing the VISION model [TO DO: add link].
 
 # Embedded Graphics
-How to use and export the graphics embedded in the VISION model.
+Within the 'Output Graphs' tab of the VISION model, and scattered around the other tabs, the user may find a variety of embedded graphs and tables, such as those below.
+
+![image](https://media.github.inl.gov/user/61/files/2b938bb2-f166-4196-9b3f-6cd7ed26b9a2)
+
+
+![image](https://media.github.inl.gov/user/61/files/13d38773-b324-4c08-877e-f591315cd65a)
+
+These graphs primarily serve diagnostic purposes to indicate that the model is performing according to user expectations.  For publication-quality graphics and reports, it is recommended to utilize external plotting utilities with the data exported via the output spreadsheet.
 
 # Output Data 1
 Two general notes regarding the formatting of the data within this workbook:
