@@ -4,10 +4,12 @@ One of the key benefits of using the PowerSim simulation environment for the VIS
 PowerSim computations are units-aware, so it is best to leave any conversions to the software and avoid hard-coding values or units whenever possible.  
 
 # Housekeeping 
-Keep individual diagrams as neat and tidy as possible.  Don't be afraid to break complex calculations into simpler pieces, these are easier to understand and to verify.  Follow the coding conventions described in section 02.
+Keep individual diagrams as neat and tidy as possible.  Don't be afraid to break complex calculations into simpler pieces by using 'ghost' variables (copies of the original, colored red). This will make calculations easier to verify and debug.  Follow the coding conventions described in [Section 02](/02-The-VISION-Model#coding-conventions).
 
 ## Parameterized input
-Explain the enumeration types and how they can be leveraged (reactor 1, 2, 3, fuel 1, 2, 3, separations, custom fields)
+Most of the variables within VISION are multidimensional arrays with elements assigned according to various abstracted enumerated ranges.  These ranges are defined within the simulation menu in PowerSim, and can take on one of several types.  Enumeration ranges have elements with descriptive names.  The ordering of the elements is meaningful, in that sub-ranges can be selected to form their own linked enumeration.  This is used heavily in the list of materials; sub-ranges include those for all elements of a given isotope (e.g. U, Pu, etc.), or other categorical groupings.  This enables summations of such groups to be readily extracted from arrays with greater details.
+Another important type of range is the Dynamic Range.  These ranges have either starting and ending points that are determined at runtime by input values, or enumerations that have values specified by input values (such as from a specified row or column within Excel).  These values are used to specify the start and end years based on input values, and to read in the index values for the listing of fuel recipes and separations matrix values.
+
 
 # Changing the timestep
 The timestep utilized by the simulation is 1/4-year by default, though it can be changed by updating the TIMESTEP parameter in the PowerSim simulation settings.  Although every effort has been made to ensure that the VISION model is time-step agnostic, it has not been officially tested using any other timesteps, so caution is advised when changing this parameter.
