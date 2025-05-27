@@ -4,7 +4,7 @@ One of the key benefits of using the PowerSim simulation environment for the VIS
 PowerSim computations are units-aware, so it is best to leave any conversions to the software and avoid hard-coding values or units whenever possible.  
 
 # Housekeeping 
-Keep individual diagrams as neat and tidy as possible.  Don't be afraid to break complex calculations into simpler pieces by using 'ghost' variables (copies of the original, colored red). This will make calculations easier to verify and debug.  Follow the coding conventions described in [Section 02](/02-The-VISION-Model#coding-conventions).
+Keep individual diagrams as neat and tidy as possible.  Don't be afraid to break complex calculations into simpler pieces by using 'ghost' variables (copies of the original, colored red). This will make calculations easier to verify and debug.  Follow the coding conventions described [here](/02-The-VISION-Model#coding-conventions).
 
 ## Parameterized input
 Most of the variables within VISION are multidimensional arrays with elements assigned according to various abstracted enumerated ranges.  These ranges are defined within the simulation menu in PowerSim, and can take on one of several types.  Enumeration ranges have elements with descriptive names.  The ordering of the elements is meaningful, in that sub-ranges can be selected to form their own linked enumeration.  This is used heavily in the list of materials; sub-ranges include those for all elements of a given isotope (e.g. U, Pu, etc.), or other categorical groupings.  This enables summations of such groups to be readily extracted from arrays with greater details.
@@ -22,4 +22,4 @@ A legacy of earlier versions of the VISION model is that a large fraction of the
 Should additional variables need to be exported from the model to the output spreadsheet, the recommended practice is to create either a new workbook linkage or a new page within an existing workbook so that legacy values are left in place.  (Instructions to follow)
 
 # Creating new input parameters
-[Cite the PowerSim help file section on passing values in from Excel, and explain the conventions used in VISION to keep things organized]
+If new input parameters are required, it is suggested to examine some of the existing input parameters specified in the 'Initialize' sheet of the model.  This will give the user a feel for how parameters are organized within the spreadsheet and how they are parsed and imported within the model.  
