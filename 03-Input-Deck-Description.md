@@ -143,7 +143,7 @@ The fuel fabrication model takes raw and recycled materials and converts it into
 These parameters set out the basic data needed for the fuel fabrication and enrichment modules.
 
 ### Fuel Fab Construction Time
-The number of years required to build the fuel fabrication plant.  This should be a multiple of the timestep size (0.25 years)
+The number of years required to build the fuel fabrication plant.  This should be a multiple of the timestep size (0.25 years).
 
 ### Fuel Fab Lifetime
 The number of years that the facility operates.
