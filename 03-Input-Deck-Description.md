@@ -167,13 +167,13 @@ The number of years that discharged fuel should remain in dry storage.  From the
 When set to true, this bypasses the fuel fabrication lifecycle module and simply fabricates fuel to meet demand.
 
 ### Facility Size
-The throughput of the fuel fabrication facility (in thousand metric tons per year?)
+The throughput of the fuel fabrication facility (in thousand metric tons per year?).
 
-### Unprocessed used fuel cask mass loading
+### Unprocessed Used Fuel Cask Mass Loading
 Spent fuel cask loading is given here as a ratio of the mass of the loaded cask per mass of the spent fuel heavy metal.
 
-### Unprocessed used fuel cask density
-Spent fuel cask density is given here in metric tons per cubic meter of volume(?)
+### Unprocessed Used Fuel Cask Density
+Spent fuel cask density is given here in metric tons per cubic meter of volume(?).
 
 ## Annual Fabrication Capacity
 If the `Fuel Fab Order Setting` value of 1 is given on the `System Inputs` sheet, then this table will specify the fuel fabrication capacity by input year in units of 1,000 metric tons per year.
@@ -217,7 +217,7 @@ The values below are available for use:
 3. Conserve Total Pu
 4. Conserve All U except U-238
 5. Conserve All fissile isotopes (U-233, U-235, Pu-239, Pu-241, Am-242m, Cm-243, Cm-245, Cm-247, Cf-249, and Cf-251)
-6. Conserve Transthorium (Pa-231 through Cf-252, except U-233 and U-238)
+6. Conserve Transthorium (Pa-231 through Cf-252, except U-233 and U-238).
 ## Mass Fractions
 The compositions of the active fuel material are given as mass fractions broken down into 81 separate isotopes of interest and functional groups.  These items include most of the uranium and minor actinide isotopes of interest along with a variety of fission and decay products. Under the input and output columns is a calculated total column.  This is not used by VISION but is provided as a convenient quality check of the user.
  
